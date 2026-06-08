@@ -1,0 +1,615 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% load static %}
+{% include "includes/navbar.html" %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-pills mb-3 justify-content-between" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line active" id="pills-foryou-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-foryou" type="button" role="tab" aria-controls="pills-foryou"
+                        aria-selected="true"><i class="fa-brands fa-shopify"></i><span>For you</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-fashion-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-fashion" type="button" role="tab" aria-controls="pills-fashion"
+                        aria-selected="false"><i class="fa-solid fa-shirt"></i><span>Fashion</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-mobiles-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-mobiles" type="button" role="tab" aria-controls="pills-mobiles"
+                        aria-selected="false"><i class="fa-solid fa-mobile-screen"></i><span>Mobiles</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-footwear-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-footwear" type="button" role="tab" aria-controls="pills-footwear"
+                        aria-selected="true"><i class="fa-solid fa-shoe-prints"></i><span>Footwear</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-electronics-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-electronics" type="button" role="tab" aria-controls="pills-electronics"
+                        aria-selected="false"><i class="fa-solid fa-laptop"></i><span>Electronics</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-sports-tab" data-bs-toggle="pill" data-bs-target="#pills-sports"
+                        type="button" role="tab" aria-controls="pills-sports" aria-selected="false"><i
+                            class="fa-solid fa-volleyball"></i><span>Sports</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-toys-tab" data-bs-toggle="pill" data-bs-target="#pills-toys"
+                        type="button" role="tab" aria-controls="pills-toys" aria-selected="false"><i
+                            class="fa-solid fa-puzzle-piece"></i><span>Toys</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-furniture-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-furniture" type="button" role="tab" aria-controls="pills-furniture"
+                        aria-selected="false"><i class="fa-solid fa-couch"></i><span>Furniture</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-games-tab" data-bs-toggle="pill" data-bs-target="#pills-games"
+                        type="button" role="tab" aria-controls="pills-games" aria-selected="true"><i
+                            class="fa-solid fa-gamepad"></i><span>Games</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-books-tab" data-bs-toggle="pill" data-bs-target="#pills-books"
+                        type="button" role="tab" aria-controls="pills-books" aria-selected="false"><i
+                            class="fa-solid fa-book-bookmark"></i><span>Books</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-line" id="pills-bags-tab" data-bs-toggle="pill" data-bs-target="#pills-bags"
+                        type="button" role="tab" aria-controls="pills-bags" aria-selected="false"><i
+                            class="fa-solid fa-suitcase-rolling"></i><span>Bags</span></button>
+                </li>
+            </ul>
+
+            <div class="row mt-3 mb-5">
+                <div class="col-12">
+                    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0"
+                                class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1"
+                                aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2"
+                                aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner  rounded-3">
+                            <div class="carousel-item active" style="width: 100%; height: 450px;">
+                                <img src="{% static 'assets/8852145.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="...">
+                            </div>
+                            <div class="carousel-item" style="width: 100%; height: 450px;">
+                                <img src="{% static "assets/9742750.jpg" %}" class="d-block w-100 h-100 object-fit-cover" alt="...">
+                            </div>
+                            <div class="carousel-item" style="width: 100%; height: 450px;">
+                                <img src="{% static "assets/be88a25d-bfd4-4be1-b3b4-2757192af14c.jpg" %}" class="d-block w-100 h-100 object-fit-cover" alt="...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-foryou" role="tabpanel"
+                    aria-labelledby="pills-foryou-tab" tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row g-3">
+                            {% for item in products %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-fashion" role="tabpanel" aria-labelledby="pills-fashion-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row g-3">
+                            <p class="fs-3 fw-bold">Men Clothing</p>
+                            {% for item in products %}
+                            {% if item.category == 'Men Clothing' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-mobiles" role="tabpanel" aria-labelledby="pills-mobiles-tab"
+                    tabindex="0">
+
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Mobiles' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-footwear" role="tabpanel" aria-labelledby="pills-footwear-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Footwear' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-electronics" role="tabpanel"
+                    aria-labelledby="pills-electronics-tab" tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row g-3">
+                            {% for item in products %}
+                            {% if item.category == 'Electronics' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-sports" role="tabpanel" aria-labelledby="pills-sports-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Sports' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-toys" role="tabpanel" aria-labelledby="pills-toys-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Toys' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-furniture" role="tabpanel" aria-labelledby="pills-furniture-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Furniture' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-games" role="tabpanel" aria-labelledby="pills-games-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Games' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-books" role="tabpanel" aria-labelledby="pills-books-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Books' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-bags" role="tabpanel" aria-labelledby="pills-bags-tab"
+                    tabindex="0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            {% for item in products %}
+                            {% if item.category == 'Bags' %}
+                            <div class="col-12 col-lg-3">
+                                <div class="home-product">
+                                    <div class="home-product-overlay"></div>
+                                    <div class="home-product-events">
+                                        <a href="" class="home-product-icon">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'ecom:add_to_cart' item.product_uuid %}" class="home-product-icon">
+                                            <i class="fa-solid fa-cart-arrow-down"></i>
+                                        </a>
+                                    </div>
+                                    {% with item.images.first as image %}
+                                    {% if image %}
+                                    <img src="{{ image.image.url }}" class="home-product-img"
+                                        alt="{{ item.product_name }}">
+                                    {% endif %}
+                                    {% endwith %}
+                                    <div class="home-product-content">
+                                        <p class="text-white fw-bold small m-0">Product</p>
+
+                                        <p class="home-product-title mb-2">{{ item.product_name }}</p>
+
+                                        <p class="text-white fw-bold small m-0">Brand</p>
+
+                                        <p class="home-product-brand mb-2">{{ item.brand }}</p>
+
+                                        <p class="m-0 text-white fw-bold small">Original Price</p>
+
+                                        <del class="text-white fw-bold small mb-2">₹{{ item.price }}</del>
+
+                                        <p class="m-0 text-white fw-bold small">Discount Price</p>
+
+                                        <p class="home-product-price m-0">₹{{ item.discount_price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

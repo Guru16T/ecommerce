@@ -1,0 +1,76 @@
+{% extends "seller/includes/sidebar.html" %}
+{% block seller_content %}
+
+<div class="container-fluid">
+    <div class="row g-3">
+        {% for product in products %}
+
+        <div class="col-lg-3 mb-4">
+            <div class="product-box">
+                <div class="product-box-events">
+                    
+                    <a href="{% url 'ecom:view_product' product.product_uuid %}"
+                        class="box-icon text-decoration-none">
+                        <i class="fa-solid fa-eye"></i>
+                    </a>
+                    <a href="{% url 'ecom:edit_product' product.product_uuid %}" class="box-icon text-decoration-none">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                    <a href="" class="box-icon text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#deleteModal{{ product.product_uuid }}">
+                        <i class="fa-solid fa-trash-arrow-up"></i>
+                    </a>
+                </div>
+
+                {% with product.images.first as image %}
+                {% if image %}
+                <img src="{{ image.image.url }}" class="product-img" alt="{{ product.product_name }}">
+                {% endif %}
+                {% endwith %}
+
+                <div class="product-content">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h3 class="product-title m-0">{{ product.product_name }}</h3>
+
+                        <p class="product-brand m-0">{{ product.brand }}</p>
+                    </div>
+
+                    <del class="del-price">₹{{ product.price }}</del>
+
+                    <p class="product-price">₹{{ product.discount_price }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="modal fade" id="deleteModal{{ product.product_uuid }}" tabindex="-1"
+            aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Delete Product</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        If you delete this product, all the data related to this product will be deleted permanently. Do
+                        you want to delete this product?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <a href="{% url 'ecom:delete_product' product.product_uuid %}" class="btn btn-primary">Yes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <h5>No Products Found</h5>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

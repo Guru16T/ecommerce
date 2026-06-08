@@ -1,0 +1,32 @@
+{% extends "seller/includes/sidebar.html" %}
+{% block seller_content %}
+
+<div class="container-fluid">
+    <div class="row g-3">
+        <div class="col-lg-3 mb-4">
+            <div class="dashboard-card">
+                <h5 class="fw-bold">Total Products</h5>
+                <p class="prod-count m-0">{{products_count}}</p>
+            </div>
+        </div>
+        <div class="col-lg-3 mb-4">
+            <div class="dashboard-card">
+                <h5 class="fw-bold">Total Orders</h5>
+                <p class="prod-count m-0">25</p>
+            </div>
+        </div>
+        <div class="col-lg-3 mb-4">
+            <div class="dashboard-card">
+                <h5 class="fw-bold">Active Products</h5>
+                <p class="prod-count m-0">{{active_products}}</p>
+            </div>
+        </div>
+        <div class="col-lg-3 mb-4">
+            <div class="dashboard-card">
+                <h5 class="fw-bold">Deactive Products</h5>
+                <p class="prod-count m-0">{{deactive_products}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

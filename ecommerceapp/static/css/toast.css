@@ -1,0 +1,58 @@
+:root {
+    --lime: #C8FF00;
+    --coral: #FF4D6D;
+    --violet: #7C3AED;
+    --indigo: #4338CA;
+    --electric: #00D4FF;
+    --deep: #0B0F1A;
+    --surface: #111827;
+    --muted: rgba(255, 255, 255, 0.45);
+}
+
+.msg-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    color: white;
+    border-radius: 14px;
+
+    padding: 15px 20px;
+    min-width: 300px;
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+    z-index: 9999;
+
+    animation: slideIn 0.5s ease forwards,
+        fadeOut 0.5s ease 4.5s forwards;
+}
+
+
+.msg-toast.success {
+    background: linear-gradient(
+        135deg,
+        var(--electric),
+        var(--violet)
+    );
+
+    border-left: 5px solid var(--lime);
+}
+
+
+.msg-toast.error {
+    background: linear-gradient(
+        135deg,
+        var(--coral),
+        var(--violet)
+    );
+
+    border-left: 5px solid var(--coral);
+}

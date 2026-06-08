@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-bg">
+<div class="container-fluid">
+    <div class="row align-items-center justify-content-end min-vh-100">
+
+        <div class="col-12 col-md-8 col-lg-4">
+
+            <div class="login-form-bg">
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="brand-section">
+
+                        <h1 class="form-h">Create Account</h1>
+
+                        <p class="form-subtitle">
+                            Join us and start your shopping journey
+                        </p>
+                    </div>
+
+                    <div class="mt-3">
+                        <input
+                            type="text"
+                            class="input-style"
+                            name="username"
+                            id="username"
+                            placeholder="Username"
+                            required>
+                    </div>
+
+                    <div class="mt-3">
+                        <input
+                            type="email"
+                            class="input-style"
+                            name="email"
+                            id="email"
+                            placeholder="Email Address"
+                            required>
+                    </div>
+
+                    <div class="mt-3">
+                        <input
+                            type="password"
+                            class="input-style"
+                            name="password"
+                            id="password"
+                            placeholder="Password"
+                            required>
+                    </div>
+
+                    <div class="mt-3">
+                        <input
+                            type="password"
+                            class="input-style"
+                            name="confirm_password"
+                            id="confirm_password"
+                            placeholder="Confirm Password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="submit-btn mt-4">
+                        Create Account
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <span class="text-light">
+                            Already have an account?
+                        </span>
+
+                        <a href="{% url 'ecom:login' %}"
+                           class="register-link ms-1">
+                            Login
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-1"></div>
+
+    </div>
+</div>
+</div>
+
+{% endblock %}

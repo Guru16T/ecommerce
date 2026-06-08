@@ -1,0 +1,84 @@
+:root {
+    --lime: #C8FF00;
+    --coral: #FF4D6D;
+    --violet: #7C3AED;
+    --indigo: #4338CA;
+    --electric: #00D4FF;
+    --deep: #0B0F1A;
+    --surface: #111827;
+    --muted: rgba(255, 255, 255, 0.45);
+}
+
+.switch {
+    --secondary-container: var(--violet);
+    --primary: var(--electric);
+
+    font-size: 17px;
+    position: relative;
+    display: inline-block;
+    width: 3.7em;
+    height: 1.8em;
+}
+
+.switch input {
+    display: none;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-color: var(--surface);
+
+    transition: .3s;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+
+    height: 1.4em;
+    width: 1.4em;
+
+    border-radius: 50%;
+
+    left: 0.2em;
+    bottom: 0.15em;
+
+    background-color: rgba(255,255,255,.75);
+
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background: linear-gradient(
+        135deg,
+        var(--electric),
+        var(--violet)
+    );
+}
+
+input:checked + .slider::before {
+    background-color: white;
+}
+
+input:focus + .slider {
+    box-shadow:
+        0 0 0 3px rgba(0,212,255,.15);
+}
+
+input:checked + .slider:before {
+    transform: translateX(1.9em);
+}

@@ -1,0 +1,23 @@
+{% if messages %}
+    {% for msg in messages %}
+        <div class="msg-toast success">
+            {{ msg }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% if form.errors %}
+    {% for field in form %}
+        {% for error in field.errors %}
+            <div class="msg-toast error">
+                {{ error }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+{% endif %}
+
+{% for error in form.non_field_errors %}
+    <div class="msg-toast error">
+        {{ error }}
+    </div>
+{% endfor %}

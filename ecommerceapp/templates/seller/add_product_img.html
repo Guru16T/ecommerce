@@ -1,0 +1,73 @@
+{% extends "seller/includes/sidebar.html" %}
+
+{% block seller_content %}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="page-title">Add Product Image</h2>
+        <p class="page-subtitle">
+            Upload images for your products
+        </p>
+    </div>
+
+    <div class="product-form-card">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label-custom">
+                        Product Image
+                    </label>
+
+                    <input
+                        type="file"
+                        class="premium-file"
+                        name="image"
+                        id="image">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label-custom">
+                        Select Product
+                    </label>
+
+                    <select
+                        name="product"
+                        class="premium-input">
+
+                        {% for item in product %}
+                        <option value="{{item.id}}">
+                            {{item.product_name}}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="text-end">
+
+                <button
+                    type="submit"
+                    class="save-btn rounded-pill px-5">
+                    Upload Image
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

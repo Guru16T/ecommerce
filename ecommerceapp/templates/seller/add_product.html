@@ -1,0 +1,137 @@
+{% extends "seller/includes/sidebar.html" %}
+
+{% block seller_content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="page-title">Add Product</h2>
+            <p class="page-subtitle">Create a new product for your store</p>
+        </div>
+
+        <a href="{% url 'ecom:add_product_img' %}"
+            class="save-btn rounded-pill">
+            Add Product Images
+        </a>
+    </div>
+
+    <div class="product-form-card">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row">
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Product Name</label>
+                    <input type="text"
+                        class="premium-input"
+                        name="product_name"
+                        placeholder="Enter product name">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Brand</label>
+                    <input type="text"
+                        class="premium-input"
+                        name="brand"
+                        placeholder="Enter brand">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Category</label>
+
+                    <select name="category" class="premium-input">
+                        <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mobiles">Mobiles</option>
+                            <option value="Computers">Computers</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Men Clothing">Men Clothing</option>
+                            <option value="Women Clothing">Women Clothing</option>
+                            <option value="Kids Clothing">Kids Clothing</option>
+                            <option value="Footwear">Footwear</option>
+                            <option value="Bags">Bags</option>
+                            <option value="Watches">Watches</option>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Health">Health</option>
+                            <option value="Books">Books</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Toys">Toys</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Baby Products">Baby Products</option>
+                            <option value="Gaming">Gaming</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                            <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Price</label>
+                    <input type="text"
+                        class="premium-input"
+                        name="price"
+                        placeholder="₹ Product Price">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Discount Price</label>
+                    <input type="text"
+                        class="premium-input"
+                        name="discount_price"
+                        placeholder="₹ Discount Price">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Stock</label>
+                    <input type="text"
+                        class="premium-input"
+                        name="stock"
+                        placeholder="Available Stock">
+                </div>
+
+                <div class="col-12 mb-4">
+                    <label class="form-label-custom">Description</label>
+
+                    <textarea
+                        class="premium-textarea"
+                        rows="5"
+                        name="desc"
+                        placeholder="Write product description"></textarea>
+                </div>
+
+                <div class="col-12">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <label class="form-label-custom mb-0">
+                            Product Active
+                        </label>
+
+                        <label class="switch">
+                            <input type="checkbox" name="status">
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="text-end mt-4">
+                <button type="submit"
+                    class="save-btn rounded-pill px-5">
+                    Save Product
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

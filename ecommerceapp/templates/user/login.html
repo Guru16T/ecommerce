@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-bg">
+    <div class="container-fluid">
+        <div class="row align-items-center justify-content-end" style="height: 100vh;">
+            <div class="col-12 col-md-8 col-lg-4 text-center login-form-bg">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="brand-section">
+                        <h1 class="form-h">Welcome Back</h1>
+                        <p class="form-subtitle">Sign in to continue shopping</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <input type="text" class="input-style" name="username" placeholder="Username">
+                    </div>
+
+                    <div class="mt-3">
+                        <input type="password" class="input-style" name="password" placeholder="Password">
+                    </div>
+
+                    <button type="submit" class="submit-btn mt-4">
+                        Login
+                    </button>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                        <span class="text-light">Don't have an account?</span>
+                        <a href="{% url 'ecom:register' %}" class="register-link">
+                            Register
+                        </a>
+                    </div>
+                </form>
+            </div>
+            <div class="col-1"></div>
+        </div>
+    </div>
+    {% endblock %}

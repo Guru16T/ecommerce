@@ -1,0 +1,154 @@
+{% extends "seller/includes/sidebar.html" %}
+
+{% block seller_content %}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="page-title">Update Product</h2>
+        <p class="page-subtitle">
+            Edit and manage your product information
+        </p>
+    </div>
+
+    <div class="product-form-card">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row">
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Product Name</label>
+                    <input
+                        type="text"
+                        class="premium-input"
+                        name="product_name"
+                        value="{{product.product_name}}">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Brand</label>
+                    <input
+                        type="text"
+                        class="premium-input"
+                        name="brand"
+                        value="{{product.brand}}">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Category</label>
+
+                    <select
+                        name="category"
+                        class="premium-input">
+
+                            <option value="">Select Category</option>
+                            <option value="Electronics" {% if product.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                            <option value="Mobiles" {% if product.category == 'Mobiles' %}selected{% endif %}>Mobiles</option>
+                            <option value="Computers" {% if product.category == 'Computers' %}selected{% endif %}>Computers</option>
+                            <option value="Fashion" {% if product.category == 'Fashion' %}selected{% endif %}>Fashion</option>
+                            <option value="Men Clothing" {% if product.category == 'Men Clothing' %}selected{% endif %}>Men Clothing</option>
+                            <option value="Women Clothing" {% if product.category == 'Women Clothing' %}selected{% endif %}>Women Clothing</option>
+                            <option value="Kids Clothing" {% if product.category == 'Kids Clothing' %}selected{% endif %}>Kids Clothing</option>
+                            <option value="Footwear" {% if product.category == 'Footwear' %}selected{% endif %}>Footwear</option>
+                            <option value="Bags" {% if product.category == 'Bags' %}selected{% endif %}>Bags</option>
+                            <option value="Watches" {% if product.category == 'Watches' %}selected{% endif %}>Watches</option>
+                            <option value="Beauty" {% if product.category == 'Beauty' %}selected{% endif %}>Beauty</option>
+                            <option value="Health" {% if product.category == 'Health' %}selected{% endif %}>Health</option>
+                            <option value="Books" {% if product.category == 'Books' %}selected{% endif %}>Books</option>
+                            <option value="Sports" {% if product.category == 'Sports' %}selected{% endif %}>Sports</option>
+                            <option value="Toys" {% if product.category == 'Toys' %}selected{% endif %}>Toys</option>
+                            <option value="Home & Kitchen" {% if product.category == 'Home & Kitchen' %}selected{% endif %}>Home & Kitchen</option>
+                            <option value="Furniture" {% if product.category == 'Furniture' %}selected{% endif %}>Furniture</option>
+                            <option value="Baby Products" {% if product.category == 'Baby Products' %}selected{% endif %}>Baby Products</option>
+                            <option value="Gaming" {% if product.category == 'Gaming' %}selected{% endif %}>Gaming</option>
+                            <option value="Office Supplies" {% if product.category == 'Office Supplies' %}selected{% endif %}>Office Supplies</option>
+                            <option value="Others" {% if product.category == 'Others' %}selected{% endif %}>Others</option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Price</label>
+                    <input
+                        type="text"
+                        class="premium-input"
+                        name="price"
+                        value="{{product.price}}">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">
+                        Discount Price
+                    </label>
+
+                    <input
+                        type="text"
+                        class="premium-input"
+                        name="discount_price"
+                        value="{{product.discount_price}}">
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <label class="form-label-custom">Stock</label>
+                    <input
+                        type="text"
+                        class="premium-input"
+                        name="stock"
+                        value="{{product.stock}}">
+                </div>
+
+                <div class="col-12 mb-4">
+
+                    <label class="form-label-custom">
+                        Description
+                    </label>
+
+                    <textarea
+                        class="premium-textarea"
+                        rows="5"
+                        name="desc">{{product.desc}}</textarea>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <label class="form-label-custom mb-0">
+                            Product Status
+                        </label>
+
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                name="status"
+                                {% if product.status %}checked{% endif %}>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            <div class="text-end mt-4">
+                <button
+                    type="submit"
+                    class="save-btn rounded-pill px-5 float-end">
+
+                    Update Product
+
+                </button>
+            </div>
+            </div>
+
+            
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex">
+
+    <div class="sidebar p-3">
+        <h4 class="mb-4">Seller Dashboard</h4>
+        <ul class="nav flex-column" style="height: 85vh;">
+            <li class="nav-item mb-1">
+                <a href="{% url 'ecom:dashboard' seller_uuid=request.session.seller_uuid %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item mb-1">
+                <a href="{% url 'ecom:products' seller_uuid=request.session.seller_uuid %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'products' %}active{% endif %}">
+                    <i class="bi bi-box-seam"></i> Products
+                </a>
+            </li>
+            <li class="nav-item mb-1">
+                <a href="{% url 'ecom:add_product' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'add_product' %}active{% endif %}">
+                    <i class="bi bi-plus-circle"></i> Add Product
+                </a>
+            </li>
+            <li class="nav-item mb-1">
+                <a href="{% url 'ecom:orders' seller_uuid=request.session.seller_uuid %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'orders' %}active{% endif %}">
+                    <i class="bi bi-receipt"></i> Orders
+                </a>
+            </li>
+            <li class="nav-item mb-1 mt-auto">
+                <a href="{% url 'ecom:seller_logout' %}" class="nav-link text-danger">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main area -->
+    <div class="flex-grow-1 main-bg">
+        {% include "seller/includes/navbar.html" %}
+        <div class="px-2 py-4 main-area">
+            {% block seller_content %}
+            {% endblock %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

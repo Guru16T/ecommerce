@@ -1,0 +1,117 @@
+:root {
+    --lime: #C8FF00;
+    --coral: #FF4D6D;
+    --violet: #7C3AED;
+    --indigo: #4338CA;
+    --electric: #00D4FF;
+    --deep: #0B0F1A;
+    --surface: #111827;
+    --muted: rgba(255, 255, 255, 0.45);
+}
+
+
+.cart-bg{
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.cart-bg:hover{
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.cart-q-btn{
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.418);
+    color: white;
+    border: none;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.cart-q-btn:hover{
+    transform: scale(1.1);
+}
+
+.cart-dlt-btn{
+    width: 38px;
+    height: 38px;
+    background-color: var(--coral);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cart-dlt-btn:hover{
+    transform: scale(1.1);
+    animation: dltIcon 0.5s ease;
+}
+
+@keyframes dltIcon{
+    0%{
+        transform: rotate(0);
+    }
+    20%{
+        transform: rotate(10deg);
+    }
+    40%{
+        transform: rotate(-10deg);
+    }
+    60%{
+        transform: rotate(10deg);
+    }
+    80%{
+        transform: rotate(-10deg);
+    }
+    100%{
+        transform: rotate(0);
+    }
+}
+
+.cart-img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.checkout-btn, .shopping-btn{
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.5s ease;
+}
+
+.checkout-btn{
+    color: black;
+    background-color: var(--electric);
+}
+
+.shopping-btn{
+    background-color: var(--surface);
+    color: white;
+}
+
+.checkout-btn:hover,
+.shopping-btn:hover{
+    transform: translateY(-2px);
+}

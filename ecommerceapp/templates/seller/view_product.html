@@ -1,0 +1,96 @@
+{% extends "seller/includes/sidebar.html" %}
+
+{% block seller_content %}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="page-title">Product Details</h2>
+        <p class="page-subtitle">
+            View complete product information
+        </p>
+    </div>
+
+    <div class="product-view-card">
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <div class="product-gallery">
+
+                    {% for img in product.images.all %}
+                    <div class="gallery-item">
+                        <img src="{{ img.image.url }}"
+                            alt="{{ product.product_name }}"
+                            class="gallery-img">
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="product-info">
+
+                    <span class="product-category">
+                        {{ product.category }}
+                    </span>
+
+                    <h2 class="product-title">
+                        {{ product.product_name }}
+                    </h2>
+
+                    <p class="product-desc">
+                        {{ product.desc }}
+                    </p>
+
+                    <div class="price-box">
+
+                        <span class="old-price">
+                            ₹{{ product.price }}
+                        </span>
+
+                        <span class="new-price">
+                            ₹{{ product.discount_price }}
+                        </span>
+
+                    </div>
+
+                    <div class="info-row">
+                        <span>Brand</span>
+                        <strong>{{ product.brand }}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Stock</span>
+                        <strong>{{ product.stock }}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Status</span>
+
+                        {% if product.status %}
+                        <span class="status-badge active-status">
+                            Active
+                        </span>
+                        {% else %}
+                        <span class="status-badge inactive-status">
+                            Inactive
+                        </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
